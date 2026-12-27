@@ -13,5 +13,8 @@
   },
   "engines": {
     "node": "24.x.x"
+  },
+  "overrides": {
+    "undici": "6.29.2"
   }
 }
