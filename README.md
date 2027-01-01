@@ -22,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Deploy to Zenifra
-        uses: zenifra/action-zenifra-deploy@main
+        uses: zenifra/action-zenifra-deploy@v0.0.11
         with:
           PROJECT_ID: ${{ vars.ZENIFRA_PROJECT_ID }}
           IMAGE: registry.example.com/my-app:${{ github.sha }}
@@ -67,7 +67,7 @@ jobs:
     steps:
       - name: Create test preview
         id: preview
-        uses: zenifra/action-zenifra-deploy@feat/preview-environments
+        uses: zenifra/action-zenifra-deploy@<branch>
         with:
           API_BASE_URL: https://api.example.test
           PROJECT_ID: ${{ vars.TEST_PROJECT_ID }}
@@ -81,7 +81,7 @@ jobs:
 
       - name: Remove test preview
         if: always()
-        uses: zenifra/action-zenifra-deploy@feat/preview-environments
+        uses: zenifra/action-zenifra-deploy@<branch>
         with:
           API_BASE_URL: https://api.example.test
           PROJECT_ID: ${{ vars.TEST_PROJECT_ID }}
@@ -113,7 +113,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Manage Preview Environment
-        uses: zenifra/action-zenifra-deploy@main
+        uses: zenifra/action-zenifra-deploy@v0.0.11
         with:
           PROJECT_ID: ${{ vars.ZENIFRA_PROJECT_ID }}
           API_KEY: ${{ secrets.ZENIFRA_API_KEY }}
@@ -139,7 +139,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Remove Preview Environment
-        uses: zenifra/action-zenifra-deploy@main
+        uses: zenifra/action-zenifra-deploy@v0.0.11
         with:
           PROJECT_ID: ${{ vars.ZENIFRA_PROJECT_ID }}
           API_KEY: ${{ secrets.ZENIFRA_API_KEY }}
@@ -173,7 +173,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Manage Preview Environment
-        uses: zenifra/action-zenifra-deploy@main
+        uses: zenifra/action-zenifra-deploy@v0.0.11
         with:
           PROJECT_ID: ${{ vars.ZENIFRA_PROJECT_ID }}
           API_KEY: ${{ secrets.ZENIFRA_API_KEY }}
